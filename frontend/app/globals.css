@@ -17,19 +17,57 @@
   --color-neutral-content: #f8f4ff;
 }
 
+@plugin "daisyui/theme" {
+  name: "save-room-holiday";
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --color-base-100: #101a16;
+  --color-base-200: #18251f;
+  --color-base-300: #22342b;
+  --color-base-content: #f5f1e8;
+
+  /* Brand colors */
+  --color-primary: #b52a3a;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #579355;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #d6a84b;
+  --color-accent-content: #241b0e;
+
+  /* Neutral */
+  --color-neutral: #2b4035;
+  --color-neutral-content: #f5f1e8;
+
+  /* Status colors */
+  --color-info: #245a70;
+  --color-info-content: #ffffff;
+
+  --color-success: #286044;
+  --color-success-content: #ffffff;
+
+  --color-warning: #d6a84b;
+  --color-warning-content: #241b0e;
+
+  --color-error: #b52a3a;
+  --color-error-content: #ffffff;
+}
+
 /* :root {
   --background: #ffffff;
   --foreground: #171717;
-}
+} */
 
-@theme inline {
+/* @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
+} */
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
