@@ -65,7 +65,7 @@ async function fetchSource(source: NewsSource): Promise<Article[]> {
   }
 }
 
-export async function fetchGamingNews(): Promise<Article[]> {
+async function fetchGamingNews(): Promise<Article[]> {
   // Fetch all publications simultaneously
   const results = await Promise.all(
     newsSources.map((source) => fetchSource(source)),
