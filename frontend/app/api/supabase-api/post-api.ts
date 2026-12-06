@@ -5,7 +5,7 @@ import supabase from "@/app/utils/supabase/client";
 export const getPosts = async (
   limit: number = 5,
   sortBy: "likes" | "comments" | "date" = "likes",
-  orderBy: "asc" | "desc" = "desc"
+  orderBy: "asc" | "desc" = "desc",
 ) => {
   let column = "";
   switch (sortBy) {
@@ -71,7 +71,7 @@ export const getPostsByUserIds = async (user_ids: string[]) => {
 
 export const getPostByID = async (
   postType: taggableContent,
-  postID: number
+  postID: number,
 ) => {
   const { data, error } = await supabase
     .from(`${postType}s`)
@@ -84,3 +84,31 @@ export const getPostByID = async (
   }
   return data;
 };
+
+// type PostReaction = {
+//   postType: "review" | "discussion" | "list";
+//   postID: number;
+// };
+
+//replaced by supabase function
+// export const getPostsByIDs = async (reactions: PostReaction[]) => {
+//   const posts = await Promise.all(
+//     reactions.map(async ({ postType, postID }) => {
+//       const { data, error } = await supabase
+//         .from("posts")
+//         .select("*")
+//         .eq("parent_type", postType)
+//         .eq("parent_id", postID)
+//         .maybeSingle();
+
+//       if (error) {
+//         console.error("Error fetching post: ", error);
+//         throw error;
+//       }
+
+//       return data;
+//     }),
+//   );
+
+//   return posts.filter(Boolean);
+// };

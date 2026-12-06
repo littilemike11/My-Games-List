@@ -174,7 +174,7 @@ export default async function NewsFeed() {
                 rel="noopener noreferrer"
                 // className="link hover:underline"
               >
-                <h3 className="text-base font-bold leading-tight text-primary sm:text-lg line-clamp-2 link link-hover decoration-primary line-clamp-2">
+                <h3 className="text-base font-bold leading-tight text-primary sm:text-lg link link-hover decoration-primary line-clamp-2">
                   {article.title}
                 </h3>
               </a>

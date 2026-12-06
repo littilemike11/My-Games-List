@@ -3,7 +3,7 @@ import supabase from "@/app/utils/supabase/client";
 
 export const getCommentsFromPost = async (
   content_type: string,
-  content_id: number
+  content_id: number,
 ) => {
   const { data, error } = await supabase
     .from("comments")
@@ -35,7 +35,7 @@ export const getCommentsFromPost = async (
         avatar
       ) 
     )
-  `
+  `,
     )
     .eq("content_type", content_type)
     .eq("content_id", content_id)
@@ -58,7 +58,7 @@ export const getCommentsFromPost = async (
 // get top comment if exists
 export const getTopComment = async (
   content_type: contentType,
-  content_id: number
+  content_id: number,
 ) => {
   const { data, error } = await supabase
     .from("comments")
@@ -66,7 +66,7 @@ export const getTopComment = async (
     /////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////
     .select(
-      `id, body, profile:profiles(username,avatar), created_at, likes, dislikes, comment_count, parent_id`
+      `id, body, profile:profiles(username,avatar), created_at, likes, dislikes, comment_count, parent_id`,
     )
     .eq("content_type", content_type)
     .eq("content_id", content_id)
@@ -91,7 +91,7 @@ export const createComment = async (
   user_id: string,
   content_type: contentType,
   content_id: number,
-  parent_id?: number
+  parent_id?: number,
 ) => {
   const { data, error } = await supabase
     .from("comments")
@@ -108,7 +108,7 @@ export const createComment = async (
 export const updateComment = async (
   newBody: string,
   comment_id: number,
-  user_id: string
+  user_id: string,
 ) => {
   const { data, error } = await supabase
     .from("comments")
@@ -134,5 +134,24 @@ export const deleteComment = async (comment_id: number, user_id: string) => {
     console.error("Error deleting Comment", error);
     throw error;
   }
+  return data;
+};
+
+export const getUserCommentedPosts = async (
+  user_id: string,
+  limit = 20,
+  offset = 0,
+) => {
+  const { data, error } = await supabase.rpc("get_user_commented_posts", {
+    p_user_id: user_id,
+    p_limit: limit,
+    p_offset: offset,
+  });
+
+  if (error) {
+    console.error("Error fetching commented posts:", error);
+    throw error;
+  }
+
   return data;
 };
