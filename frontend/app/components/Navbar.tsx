@@ -258,7 +258,14 @@ const Navbar = () => {
                         </li>
                       </>
                     )}
-
+                    <li>
+                      <Link
+                        href="/profile/activity"
+                        onClick={() => setShowProfileMenu(false)}
+                      >
+                        Activity
+                      </Link>
+                    </li>
                     <li>
                       <Link
                         href="/profile"
