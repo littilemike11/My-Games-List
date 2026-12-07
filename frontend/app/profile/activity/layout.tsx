@@ -1,8 +1,5 @@
 import ActivityTabs from "@/app/components/ActivityTabs";
-import {
-  ACTIVITY_TABS,
-  ACTIVITY_SORT_OPTIONS,
-} from "@/app/mockData/profileTabs";
+import { ACTIVITY_TABS } from "@/app/mockData/profileTabs";
 
 export default function ActivityLayout({
   children,
