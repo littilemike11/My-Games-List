@@ -76,13 +76,13 @@ const ReviewItem: React.FC<{ review: Review; showCover?: boolean }> = ({
               >
                 {[...Array(20)].map((_, index) => {
                   const rating = (index + 1) / 2;
-
                   return (
                     <div
                       key={index}
                       className={`mask mask-star-2 bg-green-500 ${
                         index % 2 === 0 ? "mask-half-1" : "mask-half-2"
                       }`}
+                      aria-current={rating === review.rating}
                       aria-hidden="true"
                     />
                   );
