@@ -9,8 +9,8 @@ const SORT_OPTIONS: Record<
   posts: [
     { label: "Most Liked", value: "likes", order: "desc" },
     { label: "Most Commented", value: "comments", order: "desc" },
-    { label: "Date(desc ↓)", value: "date", order: "desc" },
-    { label: "Date(asc ↑)", value: "date", order: "asc" },
+    { label: "Newest", value: "date", order: "desc" },
+    { label: "Oldest", value: "date", order: "asc" },
   ],
   //  games: [
   //     { label: "Alphabetical", value: "title" },
@@ -19,32 +19,32 @@ const SORT_OPTIONS: Record<
   reviews: [
     { label: "Most Liked", value: "likes", order: "desc" },
     { label: "Most Commented", value: "comments", order: "desc" },
-    { label: "Date(desc ↓)", value: "date", order: "desc" },
-    { label: "Date(asc ↑)", value: "date", order: "asc" },
+    { label: "Newest", value: "date", order: "desc" },
+    { label: "Oldest", value: "date", order: "asc" },
   ],
   discussions: [
     { label: "Most Liked", value: "likes", order: "desc" },
     { label: "Most Commented", value: "comments", order: "desc" },
-    { label: "Date(desc ↓)", value: "date", order: "desc" },
-    { label: "Date(asc ↑)", value: "date", order: "asc" },
+    { label: "Newest", value: "date", order: "desc" },
+    { label: "Oldest", value: "date", order: "asc" },
   ],
   lists: [
     { label: "Most Liked", value: "likes", order: "desc" },
     { label: "Most Commented", value: "comments", order: "desc" },
-    { label: "Date(desc ↓)", value: "date", order: "desc" },
-    { label: "Date(asc ↑)", value: "date", order: "asc" },
+    { label: "Newest", value: "date", order: "desc" },
+    { label: "Oldest", value: "date", order: "asc" },
   ],
   players: [
     { label: "Highest Level", value: "level", order: "desc" },
     { label: "Most Followed", value: "followers", order: "desc" },
-    { label: "Alphabetical(desc ↓)", value: "name", order: "desc" },
-    { label: "Alphabetical(asc ↑)", value: "name", order: "asc" },
+    { label: "A->Z (Alphabetical)", value: "name", order: "asc" },
+    { label: "Z->A (Alphabetical)", value: "name", order: "desc" },
   ],
   tags: [
     { label: "Most Used", value: "usage", order: "desc" },
     { label: "Most Followed", value: "followers", order: "desc" },
-    { label: "Alphabetical(desc ↓)", value: "name", order: "desc" },
-    { label: "Alphabetical(asc ↑)", value: "name", order: "asc" },
+    { label: "A->Z (Alphabetical)", value: "name", order: "asc" },
+    { label: "Z->A (Alphabetical)", value: "name", order: "desc" },
   ],
 };
 
